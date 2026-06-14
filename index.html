@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Roadmap - Build Your Customer Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0d0e13;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 208, 180, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 50%, #76d0b4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #a0a0a0;
+            margin-bottom: 8px;
+        }
+
+        .header-subtext {
+            font-size: 14px;
+            color: #76d0b4;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: rgba(20, 22, 35, 0.8);
+            border: 1px solid rgba(76, 180, 180, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .step-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(76, 180, 180, 0.1);
+            padding-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .step-tab {
+            padding: 10px 14px;
+            background: rgba(30, 40, 60, 0.6);
+            border: 1px solid rgba(76, 180, 180, 0.1);
+            border-radius: 6px;
+            color: #a0a0a0;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .step-tab.active {
+            background: linear-gradient(135deg, #4ca589 0%, #76d0b4 100%);
+            color: #0d0e13;
+            border-color: #76d0b4;
+        }
+
+        .step-tab:hover {
+            border-color: #76d0b4;
+            color: #76d0b4;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .question-card {
+            background: rgba(10, 10, 13, 0.5);
+            border: 1px solid rgba(76, 180, 180, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-emoji {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .question-hint {
+            font-size: 12px;
+            color: #76d0b4;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(30, 40, 60, 0.5);
+            border: 1px solid rgba(76, 180, 180, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input::placeholder {
+            color: #666;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #76d0b4;
+            background: rgba(30, 40, 60, 0.8);
+            box-shadow: 0 0 20px rgba(118, 208, 180, 0.3);
+        }
+
+        .answer-select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(30, 40, 60, 0.5);
+            border: 1px solid rgba(76, 180, 180, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .answer-select:focus {
+            outline: none;
+            border-color: #76d0b4;
+            background: rgba(30, 40, 60, 0.8);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ca589 0%, #76d0b4 100%);
+            color: #0d0e13;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(118, 208, 180, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(30, 40, 60, 0.6);
+            color: #76d0b4;
+            border: 1px solid rgba(76, 180, 180, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(30, 40, 60, 0.8);
+        }
+
+        .output-section {
+            display: none;
+        }
+
+        .output-section.active {
+            display: block;
+        }
+
+        .output-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .viz-card {
+            background: rgba(20, 22, 35, 0.8);
+            border: 1px solid rgba(76, 180, 180, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .viz-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #76d0b4 0%, #4ca589 100%);
+            border-radius: 16px 0 0 16px;
+        }
+
+        .viz-card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #76d0b4;
+        }
+
+        .viz-card-desc {
+            font-size: 13px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .strategy-box {
+            background: rgba(10, 10, 13, 0.6);
+            border: 1px solid rgba(76, 180, 180, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 3px solid #76d0b4;
+        }
+
+        .strategy-emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .strategy-label {
+            font-weight: 700;
+            color: #76d0b4;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .strategy-text {
+            color: #c0c0c0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .progress-stage {
+            margin-bottom: 16px;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a0a0a0;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            height: 40px;
+            background: rgba(30, 40, 60, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(76, 180, 180, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ca589 0%, #76d0b4 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0d0e13;
+        }
+
+        .progress-desc {
+            font-size: 12px;
+            color: #76d0b4;
+            margin-top: 4px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #76d0b4 0%, #4ca589 100%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 15px;
+            }
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: calc(50% + 30px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 30px);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item .timeline-content {
+                margin-left: 45px !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+            }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: #76d0b4;
+            border: 3px solid #0d0e13;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-dot {
+                left: 15px;
+            }
+        }
+
+        .timeline-content {
+            background: rgba(10, 10, 13, 0.6);
+            border: 1px solid rgba(76, 180, 180, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: #76d0b4;
+            box-shadow: 0 0 20px rgba(118, 208, 180, 0.2);
+        }
+
+        .timeline-period {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #76d0b4;
+            margin-bottom: 6px;
+        }
+
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #e0e0e0;
+            margin-bottom: 8px;
+        }
+
+        .timeline-text {
+            font-size: 13px;
+            color: #a0a0a0;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 12px;
+            background: rgba(76, 180, 180, 0.2);
+            border: 1px solid rgba(76, 180, 180, 0.3);
+            color: #76d0b4;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(76, 180, 180, 0.4);
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #76d0b4;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(76, 180, 180, 0.2);
+            border-top: 2px solid #76d0b4;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .metric-box {
+            background: rgba(10, 10, 13, 0.6);
+            border-left: 3px solid #76d0b4;
+            border: 1px solid rgba(76, 180, 180, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #a0a0a0;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #76d0b4;
+            margin-bottom: 6px;
+        }
+
+        .metric-text {
+            font-size: 13px;
+            color: #c0c0c0;
+        }
+
+        .info-box {
+            background: rgba(76, 208, 180, 0.1);
+            border: 1px solid rgba(76, 180, 180, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #c0c0c0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .step-counter {
+            font-size: 12px;
+            color: #76d0b4;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Build Your <span style="color: #76d0b4;">Customer Plan</span></h1>
+            <p>Answer simple questions → Get your 90-day action plan</p>
+            <p class="header-subtext">It's OK if you don't know exact numbers. Just your best guess!</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="step-tabs">
+                    <button class="step-tab active" onclick="goToStep(1)">Q1-3</button>
+                    <button class="step-tab" onclick="goToStep(2)">Q4-6</button>
+                    <button class="step-tab" onclick="goToStep(3)">Q7-9</button>
+                    <button class="step-tab" onclick="goToStep(4)">Q10-12</button>
+                    <button class="step-tab" onclick="goToStep(5)">Q13-15</button>
+                </div>
+
+                <!-- Section 1 -->
+                <div id="step-1" class="step-content active">
+                    <div class="step-counter">Questions 1-3 of 15</div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">🏢</div>
+                        <div class="question-text">What do you do? (Simple version)</div>
+                        <div class="question-hint">Like: "I'm a marketing coach" or "I sell coffee online"</div>
+                        <input type="text" id="businessType" class="answer-input" placeholder="Your business in 5 words...">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">📊</div>
+                        <div class="question-text">About how many people visit your website each month?</div>
+                        <div class="question-hint">Rough guess is fine. (Check Google Analytics if you have it)</div>
+                        <input type="number" id="totalTraffic" class="answer-input" placeholder="Example: 5000">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">💌</div>
+                        <div class="question-text">How many people are on your email list?</div>
+                        <div class="question-hint">People who gave you their email to hear from you</div>
+                        <input type="number" id="emailList" class="answer-input" placeholder="Example: 500">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="goToStep(2)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div id="step-2" class="step-content">
+                    <div class="step-counter">Questions 4-6 of 15</div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">👥</div>
+                        <div class="question-text">Out of 100 visitors, how many actually buy from you?</div>
+                        <div class="question-hint">Like "2 out of 100" = 2%. If you don't know, guess 1-5</div>
+                        <input type="number" id="conversionRate" class="answer-input" placeholder="Example: 2" min="0" step="0.1">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">📱</div>
+                        <div class="question-text">How do most people find you? (pick one)</div>
+                        <div class="question-hint">What brings in the most visitors right now?</div>
+                        <select id="mainSource" class="answer-select">
+                            <option value="">- Select one -</option>
+                            <option>Google Search</option>
+                            <option>Paid Ads (Facebook, Google Ads)</option>
+                            <option>Social Media (Instagram, LinkedIn, TikTok)</option>
+                            <option>People tell their friends (referrals)</option>
+                            <option>Direct (they type my URL)</option>
+                            <option>Email to my list</option>
+                            <option>Not sure</option>
+                        </select>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">⛔</div>
+                        <div class="question-text">What's your biggest problem right now?</div>
+                        <div class="question-hint">Why aren't you getting more customers? Be honest.</div>
+                        <textarea id="bottleneck" class="answer-input" placeholder="Example: 'Not enough people know about me' or 'Can't afford expensive ads'" rows="2"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(3)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div id="step-3" class="step-content">
+                    <div class="step-counter">Questions 7-9 of 15</div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">🏆</div>
+                        <div class="question-text">Who's your biggest competitor?</div>
+                        <div class="question-hint">Anyone doing what you do. (Company name or person)</div>
+                        <input type="text" id="competitor1Name" class="answer-input" placeholder="Their name...">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">📈</div>
+                        <div class="question-text">How big is their email list? (your guess)</div>
+                        <div class="question-hint">Are they small, medium, large, or huge? Pick one.</div>
+                        <select id="competitor1Email" class="answer-select">
+                            <option value="">- Pick one -</option>
+                            <option>Small (under 5,000 people)</option>
+                            <option>Medium (5,000 - 50,000)</option>
+                            <option>Large (50,000 - 500,000)</option>
+                            <option>Huge (500,000+)</option>
+                        </select>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">💪</div>
+                        <div class="question-text">What do they do better than you?</div>
+                        <div class="question-hint">Be honest. Bigger audience? Better marketing? Cheaper?</div>
+                        <textarea id="competitor1Advantage" class="answer-input" placeholder="What's their advantage..." rows="2"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(4)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div id="step-4" class="step-content">
+                    <div class="step-counter">Questions 10-12 of 15</div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">💰</div>
+                        <div class="question-text">How much money do you make per customer?</div>
+                        <div class="question-hint">Profit from one sale. (First time, not lifetime)</div>
+                        <input type="number" id="profit" class="answer-input" placeholder="Example: $500">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">📊</div>
+                        <div class="question-text">What % of your email list opens your emails?</div>
+                        <div class="question-hint">If unsure, guess 20-30%. (Industry average is 25%)</div>
+                        <input type="number" id="openRate" class="answer-input" placeholder="Example: 25" min="0" max="100" step="1">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">💸</div>
+                        <div class="question-text">How much do you spend to get one customer?</div>
+                        <div class="question-hint">Like ad budget ÷ new customers. Or just guess.</div>
+                        <input type="number" id="costPerCustomer" class="answer-input" placeholder="Example: $50">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(5)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div id="step-5" class="step-content">
+                    <div class="step-counter">Questions 13-15 of 15</div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">🎯</div>
+                        <div class="question-text">How many visitors do you want per month in 90 days?</div>
+                        <div class="question-hint">Be realistic but ambitious. Current + 50%?</div>
+                        <input type="number" id="trafficGoal" class="answer-input" placeholder="Example: 7500">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">💼</div>
+                        <div class="question-text">How much can you spend per month on this?</div>
+                        <div class="question-hint">Budget for ads, tools, content, help. Be honest.</div>
+                        <input type="number" id="budget" class="answer-input" placeholder="Example: $2000">
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-emoji">🚀</div>
+                        <div class="question-text">What do you want MOST? (pick one)</div>
+                        <div class="question-hint">If you could only do one thing, what would it be?</div>
+                        <select id="priority" class="answer-select">
+                            <option value="">- Pick what matters most -</option>
+                            <option>More email subscribers (grow my list)</option>
+                            <option>More customers (convert visitors)</option>
+                            <option>More reliable visitors (less dependent on ads)</option>
+                            <option>Spend less on ads</option>
+                            <option>Build a community (engaged followers)</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="goToStep(4)">← Back</button>
+                        <button class="btn btn-primary" onclick="generateRoadmap()">Create My Plan 🎉</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section" id="output-section">
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <span>Building your personalized plan...</span>
+                </div>
+
+                <!-- Strategy -->
+                <div id="strategy-viz" class="viz-card hidden">
+                    <button class="copy-btn" onclick="copyVisualization('strategy-viz')">Copy</button>
+                    <div class="viz-card-title">Your Strategy</div>
+                    <div class="viz-card-desc">Here's where to focus your energy</div>
+                    <div class="strategy-grid">
+                        <div class="strategy-box">
+                            <div class="strategy-emoji">💪</div>
+                            <div class="strategy-label">Your Strength</div>
+                            <div class="strategy-text" id="strategy-strength"></div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-emoji">🎯</div>
+                            <div class="strategy-label">Your Opportunity</div>
+                            <div class="strategy-text" id="strategy-opportunity"></div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-emoji">⛔</div>
+                            <div class="strategy-label">Stop Doing</div>
+                            <div class="strategy-text" id="strategy-stop"></div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-emoji">🔧</div>
+                            <div class="strategy-label">Fix This</div>
+                            <div class="strategy-text" id="strategy-fix"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div id="progress-viz" class="viz-card hidden">
+                    <button class="copy-btn" onclick="copyVisualization('progress-viz')">Copy</button>
+                    <div class="viz-card-title">Your Growth Timeline</div>
+                    <div class="viz-card-desc">How you'll grow visitors over 90 days</div>
+
+                    <div class="progress-stage">
+                        <div class="progress-label">📍 Week 1-2: Starting Point</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="week1-fill"></div>
+                        </div>
+                        <div class="progress-desc" id="week1-text"></div>
+                    </div>
+
+                    <div class="progress-stage">
+                        <div class="progress-label">📍 Week 3-4: Quick Wins</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="week4-fill"></div>
+                        </div>
+                        <div class="progress-desc" id="week4-text"></div>
+                    </div>
+
+                    <div class="progress-stage">
+                        <div class="progress-label">📍 Week 5-8: Building</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="week8-fill"></div>
+                        </div>
+                        <div class="progress-desc" id="week8-text"></div>
+                    </div>
+
+                    <div class="progress-stage">
+                        <div class="progress-label">📍 Week 9-12: Goal Achieved</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="week12-fill"></div>
+                        </div>
+                        <div class="progress-desc" id="week12-text"></div>
+                    </div>
+                </div>
+
+                <!-- Action Plan -->
+                <div id="plan-viz" class="viz-card hidden">
+                    <button class="copy-btn" onclick="copyVisualization('plan-viz')">Copy</button>
+                    <div class="viz-card-title">Your 90-Day Action Plan</div>
+                    <div class="viz-card-desc">Step-by-step what to do each month</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">📍 Week 1-2</div>
+                                <div class="timeline-title">Get Started</div>
+                                <div class="timeline-text" id="action-phase1"></div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">📍 Week 3-4</div>
+                                <div class="timeline-title">Quick Wins</div>
+                                <div class="timeline-text" id="action-phase2"></div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">📍 Week 5-8</div>
+                                <div class="timeline-title">Scale Up</div>
+                                <div class="timeline-text" id="action-phase3"></div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">📍 Week 9-12</div>
+                                <div class="timeline-title">Lock It In</div>
+                                <div class="timeline-text" id="action-phase4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="results-viz" class="viz-card hidden">
+                    <button class="copy-btn" onclick="copyVisualization('results-viz')">Copy</button>
+                    <div class="viz-card-title">Your Expected Results</div>
+                    <div class="viz-card-desc">What you could achieve in 90 days</div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">New Customers</div>
+                        <div class="metric-value" id="metric-customers">0</div>
+                        <div class="metric-text" id="metric-customers-desc"></div>
+                    </div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">Money You Could Make</div>
+                        <div class="metric-value" id="metric-revenue">$0</div>
+                        <div class="metric-text" id="metric-revenue-desc"></div>
+                    </div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">New Email Subscribers</div>
+                        <div class="metric-value" id="metric-emails">0</div>
+                        <div class="metric-text" id="metric-emails-desc"></div>
+                    </div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">Cost Per Customer (Better)</div>
+                        <div class="metric-value" id="metric-cpc">$0</div>
+                        <div class="metric-text" id="metric-cpc-desc"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function goToStep(step) {
+            currentStep = step;
+            document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+                tab.classList.toggle('active', Math.ceil((idx + 1) / 3) === Math.ceil(step / 3) ? false : Math.floor(idx / 3) === Math.floor((step - 1) / 3));
+            });
+            document.querySelectorAll('.step-content').forEach((content, idx) => {
+                content.classList.toggle('active', idx + 1 === step);
+            });
+        }
+
+        async function generateRoadmap() {
+            const loading = document.getElementById('loading');
+            loading.classList.remove('hidden');
+
+            const formData = {
+                businessType: document.getElementById('businessType').value || 'Not specified',
+                totalTraffic: parseInt(document.getElementById('totalTraffic').value) || 0,
+                emailList: parseInt(document.getElementById('emailList').value) || 0,
+                conversionRate: parseFloat(document.getElementById('conversionRate').value) || 1,
+                mainSource: document.getElementById('mainSource').value || 'Unknown',
+                bottleneck: document.getElementById('bottleneck').value || 'Not specified',
+                competitor1Name: document.getElementById('competitor1Name').value || 'Not specified',
+                competitor1Email: document.getElementById('competitor1Email').value || 'Unknown',
+                competitor1Advantage: document.getElementById('competitor1Advantage').value || 'Not specified',
+                profit: parseInt(document.getElementById('profit').value) || 0,
+                openRate: parseFloat(document.getElementById('openRate').value) || 25,
+                costPerCustomer: parseInt(document.getElementById('costPerCustomer').value) || 0,
+                trafficGoal: parseInt(document.getElementById('trafficGoal').value) || 0,
+                budget: parseInt(document.getElementById('budget').value) || 0,
+                priority: document.getElementById('priority').value || 'Not specified'
+            };
+
+            const prompt = `You are a friendly business coach talking to a beginner. Create a simple, encouraging 90-day action plan using plain English.
+
+THEIR SITUATION:
+- Business: ${formData.businessType}
+- Current visitors/month: ${formData.totalTraffic}
+- Email list: ${formData.emailList} people
+- Conversion (visitors → customers): ${formData.conversionRate}%
+- Main source of visitors: ${formData.mainSource}
+- Biggest problem: ${formData.bottleneck}
+- Competitor: ${formData.competitor1Name} (${formData.competitor1Email}, better at: ${formData.competitor1Advantage})
+- Profit per customer: $${formData.profit}
+- Email open rate: ${formData.openRate}%
+- Cost to get one customer: $${formData.costPerCustomer}
+- Goal: ${formData.trafficGoal} visitors/month in 90 days
+- Budget: $${formData.budget}/month
+- Top priority: ${formData.priority}
+
+Create a response ONLY in this JSON format (super friendly, encouraging, actionable):
+{
+  "strategy": {
+    "strength": "One thing they're already doing well (2 sentences, encouraging)",
+    "opportunity": "The clearest win for them (2 sentences, specific)",
+    "stop": "What's wasting their time (2 sentences, honest but kind)",
+    "fix": "One thing to improve immediately (2 sentences, simple)"
+  },
+  "progress": {
+    "week1_percent": 50,
+    "week4_percent": 60,
+    "week8_percent": 75,
+    "week12_percent": 90
+  },
+  "actions": {
+    "phase1": "Weeks 1-2: 3-4 simple, specific actions (bullet format)",
+    "phase2": "Weeks 3-4: Next 3-4 actions building on phase 1",
+    "phase3": "Weeks 5-8: Scaling up what's working",
+    "phase4": "Weeks 9-12: Automating and repeating"
+  },
+  "results": {
+    "new_customers": 50,
+    "revenue": 25000,
+    "new_emails": 500,
+    "new_cpc": 45
+  }
+}`;
+
+            try {
+                const response = await fetch('/api/claude', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-3-5-sonnet-20241022',
+                        max_tokens: 2000,
+                        messages: [{
+                            role: 'user',
+                            content: prompt
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                let roadmapData = null;
+
+                if (data.content && data.content[0]) {
+                    let jsonStr = data.content[0].text;
+                    const jsonMatch = jsonStr.match(/\{[\s\S]*\}/);
+                    if (jsonMatch) {
+                        roadmapData = JSON.parse(jsonMatch[0]);
+                    }
+                }
+
+                if (roadmapData) {
+                    populateOutputs(roadmapData, formData);
+                    document.getElementById('output-section').classList.add('active');
+                    showOutputs();
+                } else {
+                    alert('Error creating plan. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error connecting. Please check your API key.');
+            }
+
+            loading.classList.add('hidden');
+        }
+
+        function populateOutputs(data, formData) {
+            // Strategy
+            document.getElementById('strategy-strength').textContent = data.strategy.strength;
+            document.getElementById('strategy-opportunity').textContent = data.strategy.opportunity;
+            document.getElementById('strategy-stop').textContent = data.strategy.stop;
+            document.getElementById('strategy-fix').textContent = data.strategy.fix;
+
+            // Progress
+            document.getElementById('week1-fill').style.width = formData.totalTraffic / formData.trafficGoal * 100 + '%';
+            document.getElementById('week1-text').textContent = formData.totalTraffic + ' visitors (where you are now)';
+
+            const week4 = Math.round(formData.totalTraffic + (formData.trafficGoal - formData.totalTraffic) * 0.3);
+            document.getElementById('week4-fill').style.width = week4 / formData.trafficGoal * 100 + '%';
+            document.getElementById('week4-text').textContent = week4 + ' visitors (+' + (week4 - formData.totalTraffic) + ')';
+
+            const week8 = Math.round(formData.totalTraffic + (formData.trafficGoal - formData.totalTraffic) * 0.65);
+            document.getElementById('week8-fill').style.width = week8 / formData.trafficGoal * 100 + '%';
+            document.getElementById('week8-text').textContent = week8 + ' visitors (+' + (week8 - formData.totalTraffic) + ')';
+
+            const week12 = formData.trafficGoal;
+            document.getElementById('week12-fill').style.width = '100%';
+            document.getElementById('week12-text').textContent = week12 + ' visitors (your goal!)';
+
+            // Actions
+            document.getElementById('action-phase1').textContent = data.actions.phase1;
+            document.getElementById('action-phase2').textContent = data.actions.phase2;
+            document.getElementById('action-phase3').textContent = data.actions.phase3;
+            document.getElementById('action-phase4').textContent = data.actions.phase4;
+
+            // Results
+            document.getElementById('metric-customers').textContent = data.results.new_customers;
+            document.getElementById('metric-customers-desc').textContent = 'new customers (avg ' + Math.round(data.results.new_customers / 3) + ' per month)';
+
+            document.getElementById('metric-revenue').textContent = '$' + data.results.revenue.toLocaleString();
+            document.getElementById('metric-revenue-desc').textContent = 'potential revenue over 90 days';
+
+            document.getElementById('metric-emails').textContent = '+' + data.results.new_emails.toLocaleString();
+            document.getElementById('metric-emails-desc').textContent = 'new email subscribers';
+
+            document.getElementById('metric-cpc').textContent = '$' + data.results.new_cpc;
+            document.getElementById('metric-cpc-desc').textContent = 'vs your current $' + formData.costPerCustomer;
+        }
+
+        function showOutputs() {
+            document.getElementById('strategy-viz').classList.remove('hidden');
+            document.getElementById('progress-viz').classList.remove('hidden');
+            document.getElementById('plan-viz').classList.remove('hidden');
+            document.getElementById('results-viz').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('output-section').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function copyVisualization(vizId) {
+            const element = document.getElementById(vizId);
+            const text = element.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = element.querySelector('.copy-btn');
+                const original = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => { btn.textContent = original; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
